@@ -1,0 +1,19 @@
+Repository working directory:
+/Users/akaate/linux-and-networking-drills
+
+Remote configuration:
+origin	git@github.com:Akaate/linux-and-networking-drills.git (fetch)
+origin	git@github.com:Akaate/linux-and-networking-drills.git (push)
+
+Current branch before Week 3 work:
+main
+
+Git identity:
+name=akaate
+email=ej.janet@icloud.com
+
+Connection method:
+ SSH.
+
+Connection proof:
+Hi Akaate! You've successfully authenticated, but GitHub does not provide shell access
