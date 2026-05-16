@@ -1,0 +1,63 @@
+=== SCENARIO 1: Healthy HTTPS ===
+URL: https://example.com
+Browser: Page loaded perfecyly
+Command: curl -i https://example.com
+Output:
+HTTP/1.1 200 OK
+Date: Wed, 13 May 2026 12:58:07 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Last-Modified: Sat, 09 May 2026 09:00:11 GMT
+Allow: GET, HEAD
+Accept-Ranges: bytes
+Age: 7344
+cf-cache-status: HIT
+CF-RAY: 9fb1d536cab2cc13-IAD
+
+
+Diagnosis: Healthy - DNS, TLS and HTTP all passed
+
+===SCENAIRO 2: PLAIN HTTP===
+URL: http://neverssl.com
+Browser: Page loaded and displayed not secure in address bar.
+Command: curl -i http://neverssl.com
+Output:❯ curl -i http://neverssl.com
+HTTP/1.1 200 OK
+Date: Wed, 13 May 2026 16:17:04 GMT
+Server: Apache/2.4.66 ()
+Upgrade: h2,h2c
+Connection: Upgrade
+Last-Modified: Wed, 29 Jun 2022 00:23:33 GMT
+ETag: "f79-5e28b29d38e93"
+Accept-Ranges: bytes
+Content-Length: 3961
+Vary: Accept-Encoding
+Content-Type: text/html; charset=UTF-8
+
+
+===SCENAIRO 3: REDIRECT ===
+URL: https://httpbin.org/redirect/1
+Brower :Page redirected to https://httpbin.org/get
+Command: curl -i https://httpbin.org/redirect/1
+Output:HTTP/2 302 
+date: Wed, 13 May 2026 16:29:00 GMT
+content-type: text/html; charset=utf-8
+content-length: 215
+server: gunicorn/19.9.0
+location: /get
+access-control-allow-origin: *
+access-control-allow-credentials: true
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to target URL: <a href="/get">/get</a>.  If not click the link.%
+
+
+===SCENAIRO 4: FAILURE CASE===
+URL: https://does-not-exist.invalid
+Browser: DNS lookup failed
+Command: curl -i https://does-not-exist.invalid
+Output: curl: (6) Could not resolve host: does-not-exist.invalid  

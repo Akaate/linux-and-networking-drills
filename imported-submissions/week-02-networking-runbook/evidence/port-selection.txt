@@ -1,0 +1,31 @@
+raw /home listing: 
+total 100
+drwxr-xr-x 25 root            root            4096 May  2 21:13 .
+drwxr-xr-x 25 root            root            4096 May  3 18:03 ..
+drwxr-x--- 10 akaate          akaate          4096 May 11 11:17 akaate
+drwxr-x---  4 alice           alice           4096 May  8 20:18 alice
+drwxr-x---  2 amadine-manager amadine-manager 4096 Apr 23 21:26 amadine-manager
+drwxr-x---  6 amanda          amanda          4096 Apr 30 00:36 amanda
+drwxr-x---  9 charles         charles         4096 May  6 09:38 charles
+drwxr-x---  5 christian       christian       4096 Apr 21 22:45 christian
+drwxr-x---  2 akaate          akaate          4096 Apr 15 13:58 deploy
+drwxr-x---  7 erochukwu       erochukwu       4096 Apr 29 21:24 erochukwu
+drwxr-x---  6 gilbert         gilbert         4096 May  2 15:44 gilbert
+drwxr-x---  9 hannah          hannah          4096 May  4 03:50 hannah
+drwxr-x---  7 joseph          joseph          4096 Apr 21 01:25 joseph
+drwxr-x---  6 nkechi          nkechi          4096 May  2 14:28 nkechi
+drwxr-x---  6 ola             ola             4096 May 11 11:17 ola
+drwxr-x---  8 ronke           ronke           4096 May  6 21:20 ronke
+drwxr-x---  4 sadiya          sadiya          4096 Apr 18 00:41 sadiya
+drwxr-x---  8 sidar           sidar           4096 May 10 20:47 sidar
+drwxr-x---  3 ssm-user        ssm-user        4096 Apr 30 20:35 ssm-user
+drwxr-x---  6 sunkanmi        sunkanmi        4096 May  4 18:41 sunkanmi
+drwxr-x---  2 support-user    support-user    4096 Apr 18 00:41 support-user
+drwxr-x---  7 tasmin          tasmin          4096 Apr 29 22:45 tasmin
+drwxr-x---  6 timileyin       timileyin       4096 May  9 07:56 timileyin
+drwxr-x---  7 ubuntu          ubuntu          4096 May 10 16:04 ubuntu
+drwxr-x---  6 wisdom          wisdom          4096 May  7 19:53 wisdom
+
+My folder name: akaate
+My assigned port: 8080
+Why this port belongs to me: I counted my folder position in the /home listing and mapped it to the shared 8000-8020 sequence. 

@@ -1,0 +1,17 @@
+#This is a proof to show my service was listening on port 8000
+
+/home/akaate ························································  22:33 akaate@ip-172-31-18-193
+❯ ss -lntp | grep 8000
+LISTEN 0      1            0.0.0.0:8000      0.0.0.0:*    users:(("nc",pid=1319075,fd=3))
+
+
+
+Body check
+Command: curl http://127.0.0.1:8000
+
+Body check
+Command: curl http://127.0.0.1:8000
+
+Header and body check
+Command: curl -i http://127.0.0.1:8000
+Week 2 simple service is running on port 8000
