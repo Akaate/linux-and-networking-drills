@@ -1,0 +1,24 @@
+/week01-submissions/akaate-linux-baseline/evidence ····················································  12:56 akaate@ip-172-31-18-193
+❯ whoami
+akaate
+
+/week01-submissions/akaate-linux-baseline/evidence ····················································  12:56 akaate@ip-172-31-18-193
+❯ id
+uid=1023(akaate) gid=1023(akaate) groups=1023(akaate),27(sudo),100(users)
+
+/week01-submissions/akaate-linux-baseline/evidence ····················································  12:56 akaate@ip-172-31-18-193
+❯ groups
+akaate sudo users
+
+/week01-submissions/akaate-linux-baseline/evidence ····················································  12:56 akaate@ip-172-31-18-193
+❯ ls -ld $home             
+drwxrwxr-x 2 akaate akaate 4096 Apr 29 12:55 .
+
+/week01-submissions/akaate-linux-baseline/evidence ····················································  12:56 akaate@ip-172-31-18-193
+❯ echo $home               
+
+
+/week01-submissions/akaate-linux-baseline/evidence ····················································  12:57 akaate@ip-172-31-18-193
+❯ systemctl status ssh     
+● ssh.service - OpenBSD Secure Shell server
+

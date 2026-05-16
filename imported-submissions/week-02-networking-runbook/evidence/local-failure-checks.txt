@@ -1,0 +1,27 @@
+#This is a proof of wrong port testing
+
+/week02-submissions/akaate-networking-runbook/scripts ·····························································································································  11:30 akaate@ip-172-31-18-193
+❯ curl -i http://127.0.0.1:8999                           
+curl: (7) Failed to connect to 127.0.0.1 port 8999 after 0 ms: Couldn't connect to server
+
+#Proof of stopped service and restarted service.
+/week02-submissions/akaate-networking-runbook/scripts ·····························································································································  11:30 akaate@ip-172-31-18-193
+❯ curl -i http://127.0.0.1:8000
+HTTP/1.1 200 OK
+Content-Type: text/plain
+Connection: close
+
+Week 2 simple service is running on port 8000
+^C
+
+/week02-submissions/akaate-networking-runbook/scripts ················································································································· ✘ INT  15s  11:32 akaate@ip-172-31-18-193
+❯ curl -i http://127.0.0.1:8000                            
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+
+/week02-submissions/akaate-networking-runbook/scripts ·····························································································································  11:32 akaate@ip-172-31-18-193
+❯ curl -i http://127.0.0.1:8000
+HTTP/1.1 200 OK
+Content-Type: text/plain
+Connection: close
+
+Week 2 simple service is running on port 8000

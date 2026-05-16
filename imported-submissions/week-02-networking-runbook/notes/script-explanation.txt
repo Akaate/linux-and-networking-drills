@@ -1,0 +1,125 @@
+#SCRIPT EXPLANATION
+
+
+PURPOSE
+-------
+This script creates a simple HTTP server using only bash and netcat (nc).
+It listens on a port you choose, waits for one connection, sends back
+an HTTP response, then stops. It is used to prove a service can run
+and respond on a given port.
+
+
+Line 1: #!/usr/bin/env bash
+This is called the shebang.
+It tells the system to run the script with Bash.
+
+Line 2: set -euo pipefail
+This is a safety instruction.It has 3 setting combine:
+
+-e makes the script stop if a command fails.Without this the script keeps running even when things break.
+-u makes the script stop if you try to use a variable that has not been set.
+-o pipefail makes pipelines fail properly if a command inside them fails.
+Together, this makes the script stricter and safer.Instead of silently continuing with broken data.
+
+read -rp -Stops and lets the user "Enter your assigned port (8000-8020): " PORT
+read waits for user input.
+-r makes the input handling safer by not treating backslashes specially.
+-p prints the prompt text.
+PORT is the variable that stores the answer.
+case "${PORT}" in ... esac
+This checks whether the user entered a valid port in the allowed range.
+If the value matches 8000 to 8020, the script continues.
+If it does not match, the script prints an error and exits.
+
+case "${PORT}" in   = look at what is inside PORT
+  800[0-9]            = matches 8000 through 8009
+  801[0-9]            = matches 8010 through 8019
+  8020                = matches exactly 8020
+  |                   = means OR (this OR that)
+  ;;                  = end of this valid option
+  *)                  = anything else (catch-all)
+  echo "Invalid..."   = print error message
+  exit 1              = stop the script with error code 1
+
+  exit 0 = success
+  exit 1 = failure
+
+If the port is not in range the script stops here.
+If the port is valid it continues.
+
+
+
+RESPONSE="..."
+This stores a simple HTTP response in a variable.
+RESPONSE="HTTP/1.1 200 OK\r\n..."
+-------------------------------
+This builds the HTTP response that will be sent back to curl or a browser.
+It is stored in a variable called RESPONSE.
+
+The full response broken into lines:
+
+  HTTP/1.1 200 OK
+  = the status line
+  = HTTP/1.1 is the protocol version
+  = 200 means success
+  = OK is the human readable version of 200
+
+  Content-Type: text/plain
+  = tells the receiver what kind of data is coming
+  = text/plain means plain text, not HTML or JSON
+
+  Connection: close
+  = tells the receiver to close the connection after this response
+  = matches our nc behaviour of stopping after one request
+
+  (blank line)
+  = HTTP requires a blank line between headers and body
+  = without this the receiver cannot tell where headers end
+  = this is \r\n\r\n in the code
+
+  Week 2 simple service is running on port ${PORT}
+  = the actual body content sent back
+  = ${PORT} is replaced with the real port number at runtime
+
+  \r\n = carriage return and newline
+  = HTTP requires both together as line endings
+  = this is a rule of the HTTP protocol
+
+LINE 13-14: echo statements
+-------------------------------
+  echo "Ready to serve one request on port ${PORT}"
+  = prints a message to the terminal so you know the service started
+
+  echo "After one request the script will stop"
+  = warns you that nc stops after one connection
+
+LINE 15: printf '%b' "${RESPONSE}" | nc -l "${PORT}"
+-------------------------------
+This is the most important line. It has three parts:
+
+  printf '%b' "${RESPONSE}"
+  = printf is like echo but more precise
+  = %b tells printf to interpret escape sequences like \r\n as real characters
+  = without %b the \r\n would be printed as literal text not real newlines
+  = echo would not handle \r\n correctly for HTTP
+
+  | (pipe)
+  = takes the output from printf
+  = sends it directly as input to nc
+  = like a physical pipe connecting two things
+
+  nc -l "${PORT}"
+  = nc is netcat, a raw networking tool
+  = -l means listen mode, wait for an incoming connection
+  = ${PORT} is the port to listen on
+  = when a connection arrives nc sends the printf output as the response
+  = after one connection nc exits automatically
+  = this is why the service only handles one request then stops
+
+WHY IT STOPS AFTER ONE REQUEST
+-------------------------------
+nc -l without any loop only accepts one connection.
+After that connection completes nc exits.
+This is by design for this exercise.
+In a real server you would wrap nc in a while loop
+or use a proper server like nginx that handles many requests.
