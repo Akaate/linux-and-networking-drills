@@ -1,0 +1,8 @@
+Directory details:
+drwxrwxr-x 5 akaate akaate 4096 May  1 21:54 /home/akaate/week1-work
+drwx------ 2 akaate akaate 4096 May  1 22:06 /home/akaate/week1-work/private
+drwxrwxr-x 2 akaate akaate 4096 May  1 22:05 /home/akaate/week1-work/scripts
+
+File details:
+-rw------- 1 akaate akaate 37 May  1 22:06 /home/akaate/week1-work/private/private-note.txt
+-rwxr-x--- 1 akaate akaate 36 May  1 22:05 /home/akaate/week1-work/scripts/test-script.sh

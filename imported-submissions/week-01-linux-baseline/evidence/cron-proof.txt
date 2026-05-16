@@ -1,0 +1,3 @@
+
+
+*/10 * * * * /week01-submissions/akaate-linux-baseline/scripts/health-check.sh >> /week01-submissions/akaate-linux-baseline/evidence/health-check-output.txt 2>&1
